@@ -578,7 +578,7 @@ summary:focus-visible {
   border-bottom-color: var(--accent);
 }
 @media (hover: hover) {
-  a.venue--pub:hover { border-color: currentColor; }
+  a.venue:hover { border-color: currentColor; }
   .pub__links a:hover,
   .bib-btn:hover,
   .pub__bib > summary:hover {
@@ -856,7 +856,7 @@ summary:focus-visible {
   .site-footer .icon-row { gap: .15rem; }
 
   .pub__meta { gap: .1rem 1.1rem; }
-  a.venue--pub { padding-block: .2rem; }
+  a.venue { padding-block: .2rem; }
   .pub__links a,
   .bib-btn { padding: .55rem 0; }
   .more-btn { padding: .6rem 0; }

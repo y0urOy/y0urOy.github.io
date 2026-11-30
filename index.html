@@ -194,8 +194,8 @@
       <div class="bio">
         <p data-lang-en>I am a Ph.D. student in <a href="https://www.cvm.t.u-tokyo.ac.jp/en/">Yamasaki Lab</a> at The University of Tokyo, advised by Prof. Toshihiko Yamasaki, and a research intern at <a href="https://alayalab.ai/" translate="no">Alaya Lab</a>. My Ph.D. is supported by the <a href="https://www.jst.go.jp/jisedai/spring/en/">JST SPRING</a> program.</p>
         <p data-lang-zh>我是东京大学<a href="https://www.cvm.t.u-tokyo.ac.jp/en/">山崎研究室（Yamasaki Lab）</a>的博士生，导师是山崎俊彦（Toshihiko Yamasaki）教授，同时在 <a href="https://alayalab.ai/" translate="no">Alaya Lab</a> 担任研究实习生。我的博士研究由 <a href="https://www.jst.go.jp/jisedai/spring/en/">JST SPRING</a> 项目资助。</p>
-        <p data-lang-en>I work on visual generative models. Much of my recent work asks whether training signals from the future, which I call foresight, can help autoregressive image and video generators plan ahead without changing how they run at inference. In <a href="https://y0urOy.github.io/JAM/" translate="no">JAM</a>, I use future observations from robot demonstrations to train manipulation policies. I also build 3D generation systems for programmable worlds.</p>
-        <p data-lang-zh>我的研究方向是视觉生成模型。近期的工作主要围绕一个问题：来自未来的训练信号（我称之为 foresight，即“预见”）能否帮助自回归图像和视频生成模型提前规划，同时不改变推理方式。在 <a href="https://y0urOy.github.io/JAM/" translate="no">JAM</a> 中，我把这个思路用到了机器人操作上，用演示轨迹中的后续观测来训练策略。我也在做面向可编程世界的 3D 生成系统。</p>
+        <p data-lang-en>I work on visual generative models. My recent projects <a href="https://y0urOy.github.io/Mirai/" translate="no">Mirai</a> and <a href="https://y0urOy.github.io/Video-Mirai/" translate="no">Video-Mirai</a> explore whether training signals from the future, which I call foresight, can help autoregressive image and video generators plan ahead without changing how they run at inference. In <a href="https://y0urOy.github.io/JAM/" translate="no">JAM</a>, I use future observations from robot demonstrations to train manipulation policies. I also build 3D generation systems such as <a href="https://alaya-lab.github.io/MeshAxiom/" translate="no">MeshAxiom</a> for programmable worlds.</p>
+        <p data-lang-zh>我的研究方向是视觉生成模型。我在 <a href="https://y0urOy.github.io/Mirai/" translate="no">Mirai</a> 和 <a href="https://y0urOy.github.io/Video-Mirai/" translate="no">Video-Mirai</a> 中探索来自未来的训练信号（我称之为 foresight，即“预见”）能否帮助自回归图像和视频生成模型提前规划，同时不改变推理方式。在 <a href="https://y0urOy.github.io/JAM/" translate="no">JAM</a> 中，我把这个思路用到了机器人操作上，用演示轨迹中的后续观测来训练策略。我也在开发面向可编程世界的 3D 生成系统，例如 <a href="https://alaya-lab.github.io/MeshAxiom/" translate="no">MeshAxiom</a>。</p>
         <p data-lang-en>Before that, I received my M.Eng. from <a href="https://www.waseda.jp/fsci/gips/en/">Waseda University</a> and my B.Eng. in Cyber Science and Engineering from <a href="https://www.scu.edu.cn/">Sichuan University</a>.</p>
         <p data-lang-zh>此前，我在<a href="https://www.waseda.jp/fsci/gips/en/">早稻田大学</a>获得工学硕士学位，在<a href="https://www.scu.edu.cn/">四川大学</a>获得网络空间安全专业工学学士学位。</p>
       </div>
@@ -288,9 +288,8 @@
             <p class="pub__summary" data-lang-en>MeshAxiom-Base generates compact explicit meshes from one image and a requested face budget; file-based tools let agents inspect and edit them, and reuse them as modules in scene programs.</p>
             <p class="pub__summary" data-lang-zh>MeshAxiom-Base 根据一张图像和指定的面数预算生成紧凑的显式网格；基于文件的工具让智能体能够检查、编辑这些网格，并在场景程序中把它们作为模块复用。</p>
             <div class="pub__meta">
-              <span class="venue" lang="en" translate="no">arXiv 2026</span>
+              <a class="venue" href="https://arxiv.org/abs/2611.36484" lang="en" translate="no">arXiv 2026</a>
               <div class="pub__links">
-                <a href="https://arxiv.org/abs/2611.36484">arXiv</a>
                 <a href="https://alaya-lab.github.io/MeshAxiom/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                 <a href="https://github.com/AlayaLab/MeshAxiom"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                 <a href="https://huggingface.co/AlayaLab/MeshAxiom-Base"><span data-lang-en>Model</span><span data-lang-zh>模型</span></a>
@@ -320,9 +319,8 @@
             <p class="pub__summary" data-lang-en>Action policies learn from recorded futures through a training-only foresight loss. The prediction head is discarded at deployment, and no image or video generation is needed during training or inference.</p>
             <p class="pub__summary" data-lang-zh>动作策略通过纯训练期的 foresight 损失，从记录的未来观测中学习。预测头在部署时移除，训练和推理均无需生成图像或视频。</p>
             <div class="pub__meta">
-              <span class="venue" lang="en" translate="no">arXiv 2026</span>
+              <a class="venue" href="https://arxiv.org/abs/2610.37219" lang="en" translate="no">arXiv 2026</a>
               <div class="pub__links">
-                <a href="https://arxiv.org/abs/2610.37219">arXiv</a>
                 <a href="https://y0uroy.github.io/JAM/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                 <a href="https://github.com/y0urOy/JAM"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                 <a href="https://huggingface.co/y0urOy/JAM"><span data-lang-en>Models</span><span data-lang-zh>模型</span></a>
@@ -443,9 +441,8 @@
                 <p class="pub__summary" data-lang-en>MeshAxiom-Base generates compact explicit meshes from one image and a requested face budget; file-based tools let agents inspect and edit them, and reuse them as modules in scene programs.</p>
                 <p class="pub__summary" data-lang-zh>MeshAxiom-Base 根据一张图像和指定的面数预算生成紧凑的显式网格；基于文件的工具让智能体能够检查、编辑这些网格，并在场景程序中把它们作为模块复用。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2611.36484" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2611.36484">arXiv</a>
                     <a href="https://alaya-lab.github.io/MeshAxiom/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <a href="https://github.com/AlayaLab/MeshAxiom"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                     <a href="https://huggingface.co/AlayaLab/MeshAxiom-Base"><span data-lang-en>Model</span><span data-lang-zh>模型</span></a>
@@ -475,9 +472,8 @@
                 <p class="pub__summary" data-lang-en>Sprint3D moves mesh processing to the GPU and distills the Pixal3D flow models. At the same export settings on one H200, median time per textured asset falls from 133 to 4.05 seconds.</p>
                 <p class="pub__summary" data-lang-zh>Sprint3D 将网格处理移到 GPU 上，并蒸馏 Pixal3D 的流模型。在单张 H200 上使用相同的导出设置，每个带纹理 3D 资产的生成耗时中位数从 133 秒降至 4.05 秒。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2611.16701" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2611.16701">arXiv</a>
                     <a href="https://alaya-lab.github.io/sprint3d/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <a href="https://github.com/AlayaLab/sprint3d"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                     <a href="https://huggingface.co/AlayaLab/sprint3d"><span data-lang-en>Weights</span><span data-lang-zh>权重</span></a>
@@ -506,9 +502,8 @@
                 <p class="pub__summary" data-lang-en>Action policies learn from recorded futures through a training-only foresight loss. The prediction head is discarded at deployment, and no image or video generation is needed during training or inference.</p>
                 <p class="pub__summary" data-lang-zh>动作策略通过纯训练期的 foresight 损失，从记录的未来观测中学习。预测头在部署时移除，训练和推理均无需生成图像或视频。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2610.37219" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2610.37219">arXiv</a>
                     <a href="https://y0uroy.github.io/JAM/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <a href="https://github.com/y0urOy/JAM"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                     <a href="https://huggingface.co/y0urOy/JAM"><span data-lang-en>Models</span><span data-lang-zh>模型</span></a>
@@ -532,9 +527,8 @@
                 <p class="pub__summary" data-lang-en>A benchmark for long-horizon, part-level 3D editing with an exact target after every edit, comparing 3D editors with LLM and VLM agents that edit meshes through code.</p>
                 <p class="pub__summary" data-lang-zh>一个长程、部件级的 3D 编辑基准，每一步编辑都有精确的目标，用于比较 3D 编辑方法与通过代码编辑网格的 LLM 和 VLM 智能体。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2610.02298" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2610.02298">arXiv</a>
                     <a href="https://alaya-lab.github.io/EditHero/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <a href="https://github.com/AlayaLab/EditHero"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                     <a href="https://huggingface.co/datasets/AlayaLab/EditHero"><span data-lang-en>Data</span><span data-lang-zh>数据</span></a>
@@ -560,9 +554,8 @@
                 <p class="pub__summary" data-lang-en>Extends a native image-to-3D generator (TRELLIS.2) to the part level, generating separate part meshes from one image without masks or a segmenter.</p>
                 <p class="pub__summary" data-lang-zh>把原生的图像到 3D 生成器（TRELLIS.2）扩展到部件级，无需掩码或分割器即可从单张图像生成分离的部件网格。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2609.15659" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2609.15659">arXiv</a>
                     <a href="https://alaya-lab.github.io/KaiNinja/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <button class="bib-btn js-only" type="button" aria-expanded="false" aria-controls="bib-kaininja">BibTeX</button>
                   </div>
@@ -586,9 +579,8 @@
                 <p class="pub__summary" data-lang-en>Generates cluttered scenes with hundreds of objects as individual meshes in a shared world frame by adapting a single-object 3D prior to multi-view observations.</p>
                 <p class="pub__summary" data-lang-zh>把单物体 3D 先验适配到多视角观测，将包含上百个物体的杂乱场景生成为共享世界坐标系中的独立网格。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2026</span>
+                  <a class="venue" href="https://arxiv.org/abs/2609.05416" lang="en" translate="no">arXiv 2026</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2609.05416">arXiv</a>
                     <a href="https://alaya-lab.github.io/WorldSculpt/"><span data-lang-en>Project</span><span data-lang-zh>项目主页</span></a>
                     <a href="https://github.com/AlayaLab/WorldSculpt"><span data-lang-en>Code</span><span data-lang-zh>代码</span></a>
                     <a href="https://huggingface.co/AlayaLab/WorldSculpt"><span data-lang-en>Model</span><span data-lang-zh>模型</span></a>
@@ -698,9 +690,8 @@
                 <p class="pub__summary" data-lang-en>A two-stage logit poisoning attack on distillation-based federated learning, and a defense that compares uploaded logits with estimated benign ones.</p>
                 <p class="pub__summary" data-lang-zh>针对基于蒸馏的联邦学习的两阶段 logit 投毒攻击，以及一种把上传的 logit 与估计的良性 logit 进行比较的防御方法。</p>
                 <div class="pub__meta">
-                  <span class="venue" lang="en" translate="no">arXiv 2024</span>
+                  <a class="venue" href="https://arxiv.org/abs/2401.17746" lang="en" translate="no">arXiv 2024</a>
                   <div class="pub__links">
-                    <a href="https://arxiv.org/abs/2401.17746">arXiv</a>
                     <button class="bib-btn js-only" type="button" aria-expanded="false" aria-controls="bib-logit-poisoning">BibTeX</button>
                   </div>
                 </div>
