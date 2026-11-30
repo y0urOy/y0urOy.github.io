@@ -557,7 +557,7 @@ summary:focus-visible {
 }
 
 /* Links row: the nav-link vocabulary at 12px. */
-.pub__meta a,
+.pub__links a,
 .bib-btn,
 .pub__bib > summary {
   padding: .1rem 0;
@@ -578,7 +578,8 @@ summary:focus-visible {
   border-bottom-color: var(--accent);
 }
 @media (hover: hover) {
-  .pub__meta a:hover,
+  a.venue--pub:hover { border-color: currentColor; }
+  .pub__links a:hover,
   .bib-btn:hover,
   .pub__bib > summary:hover {
     color: var(--fg);
@@ -855,7 +856,8 @@ summary:focus-visible {
   .site-footer .icon-row { gap: .15rem; }
 
   .pub__meta { gap: .1rem 1.1rem; }
-  .pub__meta a,
+  a.venue--pub { padding-block: .2rem; }
+  .pub__links a,
   .bib-btn { padding: .55rem 0; }
   .more-btn { padding: .6rem 0; }
   .copy-btn { padding: .45rem .8rem; }
