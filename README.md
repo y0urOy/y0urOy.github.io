@@ -64,6 +64,11 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Deploying
 
-Push the files above to the root of the `y0urOy/y0urOy.github.io` repository. Do not publish the working folders `_qa/` and `_work/` if they are present. Update `<lastmod>` in `sitemap.xml` when the page changes.
+Push the files above to the root of the `y0urOy/y0urOy.github.io` repository. Do not publish the working folders `_qa/` and `_work/` if they are present. Update `<lastmod>` in `sitemap.xml` when the page changes. Then tell Bing (and the other IndexNow engines) about it; `0b2f628003867e1f60e48de72dda9000.txt` at the root is the IndexNow key file, keep it:
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' https://api.indexnow.org/indexnow \
+  -d '{"host":"y0uroy.github.io","key":"0b2f628003867e1f60e48de72dda9000","keyLocation":"https://y0uroy.github.io/0b2f628003867e1f60e48de72dda9000.txt","urlList":["https://y0uroy.github.io/","https://y0uroy.github.io/?lang=zh"]}'
+```
 
 Design family: [shokuno5.github.io](https://shokuno5.github.io/) (IBM Plex Mono, 640px column), re-implemented from its documented values. Hugging Face glyph from Simple Icons (CC0-1.0).
