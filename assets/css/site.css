@@ -39,6 +39,7 @@
   --venue-proj: #4a7a40;       /* seedling badge tone: project release, paper forthcoming */
   --venue-proj-line: #88b67e;
   --photo-filter: none;
+  --menu-shadow: 0 8px 24px rgba(0, 0, 0, .08);
   --focus-ring: 2px solid var(--accent);
 }
 
@@ -58,6 +59,7 @@
   --venue-proj: #88b67e;
   --venue-proj-line: #5a8a50;
   --photo-filter: brightness(.92);
+  --menu-shadow: 0 8px 24px rgba(0, 0, 0, .45);
 }
 
 /* Without JavaScript there is no data-theme: follow the system setting. */
@@ -78,6 +80,7 @@
     --venue-proj: #88b67e;
     --venue-proj-line: #5a8a50;
     --photo-filter: brightness(.92);
+    --menu-shadow: 0 8px 24px rgba(0, 0, 0, .45);
     }
 }
 
@@ -381,6 +384,59 @@ summary:focus-visible {
 
 .icon-link--sm { width: 1.6rem; height: 1.6rem; }
 .icon-link--sm svg { width: .85rem; height: .85rem; }
+
+/* CV menu: the CV icon is a native <details> listing the short and the full CV. It works without
+   JavaScript; site.js also closes it on an outside click, on Escape and after a choice. */
+.cv-menu { position: relative; }
+.cv-menu > summary {
+  display: block;
+  list-style: none;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-menu > summary::-webkit-details-marker { display: none; }
+.cv-menu > summary > .icon-link { display: flex; }   /* block-level, so the summary is exactly the icon */
+.cv-menu[open] > summary > .icon-link {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.cv-menu__list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + .35rem);
+  left: 50%;
+  transform: translateX(-50%);          /* centred under the icon */
+  display: grid;
+  gap: .1rem;
+  padding: .25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--menu-shadow);
+}
+.site-footer .cv-menu__list {          /* the footer ends the page: open upwards */
+  top: auto;
+  bottom: calc(100% + .35rem);
+}
+
+.cv-menu__list a {
+  display: block;
+  padding: .35rem .75rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fg);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .cv-menu__list a:hover {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+}
 
 /* 6. Sections --------------------------------------------------------------------------------- */
 .landing-section { margin-top: 2.5rem; }
@@ -861,6 +917,7 @@ summary:focus-visible {
   .bib-btn { padding: .55rem 0; }
   .more-btn { padding: .6rem 0; }
   .copy-btn { padding: .45rem .8rem; }
+  .cv-menu__list a { padding: .8rem .75rem; }   /* 44px rows */
 }
 
 @media (max-width: 370px) {

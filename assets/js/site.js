@@ -180,6 +180,34 @@
     }
   });
 
+  /* CV menus (hero and footer): native <details>. Close them on a click outside, after a version is
+     chosen, on Escape (focus goes back to the icon), and when the other one opens. */
+  var cvMenus = [].slice.call(doc.querySelectorAll('details.cv-menu'));
+  cvMenus.forEach(function (menu) {
+    menu.addEventListener('toggle', function () {
+      if (!menu.open) return;
+      cvMenus.forEach(function (other) { if (other !== menu) other.open = false; });
+    });
+  });
+  if (cvMenus.length) {
+    doc.addEventListener('click', function (e) {
+      var t = e.target;
+      cvMenus.forEach(function (menu) {
+        if (!menu.open) return;
+        if (!menu.contains(t) || (t.closest && t.closest('.cv-menu__list a'))) menu.open = false;
+      });
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      cvMenus.forEach(function (menu) {
+        if (!menu.open) return;
+        var inside = menu.contains(doc.activeElement);
+        menu.open = false;
+        if (inside) menu.querySelector('summary').focus();
+      });
+    });
+  }
+
   /* Header row on phones: it scrolls sideways when the links do not fit. Fade the right edge only
      while links are hidden there, and bring the current link into view. */
   var navRow = doc.querySelector('.site-nav__links');

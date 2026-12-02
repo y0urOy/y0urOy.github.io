@@ -1,0 +1,167 @@
+% Yonghao Yu, CV, one-page version (public version: no phone number).
+% Condensed from cv.tex (same template, fonts and wording):
+%   - one-line description per paper; the Logit Poisoning (2024) and video piracy (2022) papers are left out;
+%   - Publications and Projects form one list, newest first, with the venue on the right.
+% Build: xelatex cv-short.tex   (needs fonts/NotoSerifJP-Regular.otf for the CJK name line)
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in,headheight=0pt,headsep=0pt,footskip=0pt]{geometry}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{NotoSerifJP-Regular.otf}[Path=./fonts/, Scale=0.92]
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{
+  pdftitle={Yonghao Yu - CV (short)},
+  pdfauthor={Yonghao Yu},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Yonghao Yu, The University of Tokyo, visual generation}
+}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Venue flush right at the end of the author list (on a line of its own if it does not fit).
+\newcommand{\resumeVenue}[1]{{\unskip\nobreak\hfill\penalty50\hskip1.5em\hbox{}\nobreak\hfill\textit{\small #1}}}
+
+% Paper: title, then authors with the venue on the right.
+\newcommand{\resumePaper}[3]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{>{\raggedright\arraybackslash}p{0.97\textwidth}}
+      \textbf{#1} \\
+      \textit{\small #2}\resumeVenue{#3} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge Yonghao Yu} \\ \vspace{3pt}
+    \small {\cjkfont 永昊 于} $|$ {\cjkfont ヨンハオ ユ} \\ \vspace{1pt}
+    \small \href{mailto:yuyonghao@g.ecc.u-tokyo.ac.jp}{yuyonghao@g.ecc.u-tokyo.ac.jp}%
+    \enspace$|$\enspace\href{https://y0uroy.github.io/}{y0uroy.github.io}
+\end{center}
+
+\section{Biography}
+\small{I am a third-year Ph.D. student in Yamasaki Lab at the University of Tokyo. I study \textbf{image and video generation, robot learning and 3D asset generation}.}
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {The University of Tokyo}{Japan}
+      {Ph.D. Student, Graduate School of Information Science and Technology, Yamasaki Laboratory}{Oct. 2024 -- Sep. 2027}
+    \resumeSubheading
+      {Waseda University}{Japan}
+      {Master of Engineering, Graduate School of Information, Production and Systems}{Oct. 2022 -- Sep. 2024}
+    \resumeSubheading
+      {Sichuan University}{China}
+      {Bachelor of Engineering in Cyber Science and Engineering}{Sep. 2019 -- Jun. 2023}
+  \resumeSubHeadingListEnd
+
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Research Intern}{}
+      {Alaya Lab}{Jul. 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Conduct research on 3D generation and programmable worlds.}
+        \resumeItem{First author of MeshAxiom, an agent-native 3D foundation stack. Co-authored \href{https://alaya-lab.github.io/sprint3d/}{Sprint3D}, EditHero, KaiNinja and WorldSculpt.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Research Assistant}{}
+      {The University of Tokyo}{Oct. 2024 -- Present}
+      \resumeItemListStart
+        \resumeItem{Conduct research on large-scale visual generative modeling under the Collaborative Industry Program.}
+        \resumeItem{Optimize multi-node distributed training on A100/H100 clusters for visual generative modeling.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Publications}
+  \resumeSubHeadingListStart
+    \resumePaper
+      {MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}
+      {\textbf{Yonghao~Yu}, Ruihan~Yu, Sho~Kuno, Muyao~Niu, Yu-Ju~Tsai, Zheng-Hui~Huang, Fengbo~Lan, Guixu~Lin, Runyi~Li, Chuanhao~Li, Ming-Hsuan~Yang, Kaipeng~Zhang, Zhixiang~Wang}
+      {\href{https://arxiv.org/abs/2611.36484}{arXiv:2611.36484, 2026}}
+      \resumeItemListStart
+        \resumeItem{Generates compact meshes from one image and a target face count, which agents can edit and reuse.}
+      \resumeItemListEnd
+    \resumePaper
+      {Vision-Language-Action or World-Action? Just Action Models}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Toshihiko Yamasaki}
+      {\href{https://arxiv.org/abs/2610.37219}{arXiv:2610.37219, 2026}}
+      \resumeItemListStart
+        \resumeItem{Adds a training-only foresight loss to robot action models; no image or video generation is needed.}
+      \resumeItemListEnd
+    \resumePaper
+      {Video-Mirai: Autoregressive Video Diffusion Models Need Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Zerun Wang, Toshihiko Yamasaki}
+      {\href{https://neurips.cc/virtual/2026/loc/sydney/poster/156098}{NeurIPS 2026}}
+      \resumeItemListStart
+        \resumeItem{Uses future segments to supervise the current causal state in training, at no extra inference cost.}
+      \resumeItemListEnd
+    \resumePaper
+      {Mirai: Autoregressive Visual Generation Needs Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Zerun Wang, Runyi Li, Toshihiko Yamasaki}
+      {\href{https://openaccess.thecvf.com/content/CVPR2026/html/Yu_Mirai_Autoregressive_Visual_Generation_Needs_Foresight_CVPR_2026_paper.html}{CVPR 2026}}
+      \resumeItemListStart
+        \resumeItem{Aligns internal states with signals from future tokens, speeding up LlamaGen convergence by up to 10$\times$.}
+      \resumeItemListEnd
+    \resumePaper
+      {BoostDream: Efficient Refining for High-Quality Text-to-3D Generation from Multi-View Diffusion}
+      {\textbf{Yonghao Yu}, Shunan Zhu, Huai Qin, Haorui Li}
+      {\href{https://www.ijcai.org/proceedings/2024/598}{IJCAI 2024}}
+      \resumeItemListStart
+        \resumeItem{Refines coarse feed-forward 3D assets into high-quality ones with multi-view SDS guided by normal maps.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Language and Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: Python, Shell} \\
+     \textbf{Skills and Platforms}{: PyTorch, Linux} \\
+     \textbf{Languages}{: Chinese: Native, English: Fluent (TOEFL 94)}
+    }}
+ \end{itemize}
+
+\section{Honors and Awards}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {JST SPRING Program}{Japan}
+      {Japan Science and Technology Agency, Support for Pioneering Research Initiated by the Next Generation}{2024 -- 2027}
+  \resumeSubHeadingListEnd
+
+\end{document}

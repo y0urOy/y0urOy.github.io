@@ -5,9 +5,10 @@ Source of https://y0urOy.github.io/, the homepage of Yonghao Yu. Plain static fi
 ```
 index.html            the whole site (one page)
 404.html              not-found page (root-absolute paths, follows the stored language)
-cv.pdf                CV linked from the hero and footer icon rows
+cv.pdf                full CV
+cv-short.pdf          one-page CV; the CV icon in the hero and footer rows offers both
 assets/css/site.css   all styles (tokens at the top)
-assets/js/site.js     theme and language toggles, news "More", BibTeX panels and copy buttons
+assets/js/site.js     theme and language toggles, news "More", BibTeX panels and copy buttons, CV menu
 assets/img/           photo.webp (hero portrait, 640x640), og.png (social card) and apple-touch-icon.png
 favicon.svg  robots.txt  sitemap.xml  .nojekyll
 ```
@@ -36,18 +37,20 @@ Every translatable text appears twice, side by side, as siblings marked `data-la
 - **Header.** Section links (News, Publications, Education, Experience) on the left, scrolling sideways on phones; the link of the section being read is underlined (`aria-current="location"`, set by `assets/js/site.js`).
 - **Phones.** The header shows NEWS / PAPERS / EDUCATION / EXPERIENCE (CV stays in the icon row), the row only fades and scrolls when it does not fit (below about 360px), toggles and icons have 44px touch targets, and hover styles apply only on devices that can hover (`@media (hover: hover)`), so taps do not leave a stuck highlight.
 - **Theme.** Follows `prefers-color-scheme` until the visitor uses the toggle (stored as `theme`). Without JavaScript the system setting still applies.
+- **CV menu.** The CV icon (hero, footer and the 404 footer) is a `<details class="cv-menu">` whose list, centred under the icon, offers Short (`cv-short.pdf`) and Full (`cv.pdf`), 简版 / 完整版 in Chinese. It opens and closes without JavaScript; `assets/js/site.js` also closes it on an outside click, on Escape and after a choice, and keeps one menu open at a time. The footer menu opens upwards.
 
 The hero and footer contact icons use the same order: Email, CV, Google Scholar, GitHub, Hugging Face, LinkedIn, OpenReview. The CV is available in these icon rows rather than the top navigation.
 
 ## CV
 
-`cv.pdf` is built from `tools/cv/cv.tex` (public version, no phone number). The CJK font for the name line is downloaded separately and is not committed:
+`cv.pdf` is built from `tools/cv/cv.tex` and `cv-short.pdf` from `tools/cv/cv-short.tex` (public versions, no phone number). The short CV uses the same template with a one-line description per paper and leaves out the 2024 logit poisoning and 2022 video piracy papers. The CJK font for the name line is downloaded separately and is not committed:
 
 ```sh
 cd tools/cv
 mkdir -p fonts
 curl -L -o fonts/NotoSerifJP-Regular.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
 xelatex cv.tex && cp cv.pdf ../../cv.pdf
+xelatex cv-short.tex && cp cv-short.pdf ../../cv-short.pdf
 ```
 
 ## Local preview
