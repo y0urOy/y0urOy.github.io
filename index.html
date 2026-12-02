@@ -41,12 +41,20 @@
       var q = null;
       try { q = new URLSearchParams(w.location.search).get('lang'); } catch (e) {}
       if (q === 'zh' || q === 'en') put('lang', q);
+      /* One URL per language for search engines: / is English (the default) and /?lang=zh is Chinese.
+         This writes the page's only canonical link, pointing to itself; the hreflang links pair the two. */
+      var canon = document.createElement('link');
+      canon.rel = 'canonical';
+      canon.href = 'https://y0urOy.github.io/' + (q === 'zh' ? '?lang=zh' : '');
+      document.head.appendChild(canon);
       applyLang(q === 'zh' || q === 'en' ? q : get('lang'));
       w.__site = { get: get, put: put, applyLang: applyLang };
     })(document.documentElement, window);
   </script>
   <meta name="author" content="Yonghao Yu">
-  <link rel="canonical" href="https://y0urOy.github.io/">
+  <link rel="alternate" hreflang="en" href="https://y0urOy.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://y0urOy.github.io/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://y0urOy.github.io/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Yonghao">
   <meta property="profile:last_name" content="Yu">
@@ -132,6 +140,16 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Yonghao Yu",
+    "alternateName": "于永昊",
+    "url": "https://y0urOy.github.io/",
+    "inLanguage": ["en", "zh-Hans"]
+  }
+  </script>
 </head>
 <body>
   <svg class="sr-only" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -210,7 +228,7 @@
           <p data-lang-zh>我们发布了 <b translate="no"><a href="https://alaya-lab.github.io/sprint3d/">Sprint3D</a></b>，一种把单个资产耗时从 133 秒降到 4 秒的单图转 3D 方法。</p>
         </li>
         <li class="news-item">
-          <time datetime="2026-10-28">2026.10</time>
+          <time datetime="2026-10">2026.10</time>
           <p data-lang-en>We released <b translate="no"><a href="https://y0uroy.github.io/JAM/">JAM</a></b>, an action model with a training-only foresight loss and no visual generation.</p>
           <p data-lang-zh>我们发布了 <b translate="no"><a href="https://y0uroy.github.io/JAM/">JAM</a></b>，一个采用纯训练期 foresight 损失、无需视觉生成的动作模型。</p>
         </li>
