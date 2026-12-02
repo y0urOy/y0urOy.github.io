@@ -36,13 +36,6 @@
         if (title) document.title = title.getAttribute('data-' + l);
         var desc = swap(document.querySelector('meta[name="description"]'), 'content');
         if (desc) desc.setAttribute('content', desc.getAttribute('data-' + l));
-        if (l === 'zh' && !document.getElementById('font-zh')) {
-          var link = document.createElement('link');
-          link.id = 'font-zh';
-          link.rel = 'stylesheet';
-          link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap';
-          document.head.appendChild(link);
-        }
         return l;
       }
       var q = null;
@@ -54,9 +47,6 @@
   </script>
   <meta name="author" content="Yonghao Yu">
   <link rel="canonical" href="https://y0urOy.github.io/">
-  <link rel="alternate" hreflang="en" href="https://y0urOy.github.io/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://y0urOy.github.io/?lang=zh">
-  <link rel="alternate" hreflang="x-default" href="https://y0urOy.github.io/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Yonghao">
   <meta property="profile:last_name" content="Yu">
@@ -74,14 +64,18 @@
   <meta name="twitter:title" content="Yonghao Yu">
   <meta name="twitter:description" content="Yonghao Yu is a Ph.D. student at The University of Tokyo studying autoregressive image and video generation, robot learning, and 3D asset generation.">
   <meta name="twitter:image" content="https://y0urOy.github.io/assets/img/og.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <!-- IBM Plex Mono is self-hosted and preloaded (assets/fonts). Only the Japanese glyphs of the name line come
+       from a tiny Google Fonts subset, which never blocks the first paint (Google can be slow or blocked). -->
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Medium-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Web fonts load without blocking the first paint (Google Fonts can be slow or blocked in some regions). -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap"></noscript>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
   <script type="application/ld+json">
@@ -180,7 +174,7 @@
           <li><a class="icon-link" href="mailto:yuyonghao@g.ecc.u-tokyo.ac.jp" title="Email" data-title-en="Email" data-title-zh="邮箱"><svg aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span class="sr-only" data-lang-en>Email</span><span class="sr-only" data-lang-zh>邮箱</span></a></li>
           <li>
             <details class="cv-menu">
-              <summary title="CV (PDF)" data-title-en="CV (PDF)" data-title-zh="简历（PDF）"><span class="icon-link" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
+              <summary><span class="icon-link" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
               <ul class="cv-menu__list">
                 <li><a href="cv-short.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Short<span class="sr-only"> CV</span></span><span data-lang-zh>简版<span class="sr-only">简历</span></span></a></li>
                 <li><a href="cv.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Full<span class="sr-only"> CV</span></span><span data-lang-zh>完整版<span class="sr-only">简历</span></span></a></li>
@@ -237,13 +231,13 @@
         </li>
         <li class="news-item">
           <time datetime="2026-09">2026.09</time>
-          <p data-lang-en>We released <b translate="no"><a href="https://alaya-lab.github.io/WorldSculpt/">WorldSculpt</a></b>, a compositional 3D generator for cluttered scenes with hundreds of objects.</p>
-          <p data-lang-zh>我们发布了 <b translate="no"><a href="https://alaya-lab.github.io/WorldSculpt/">WorldSculpt</a></b>，一种面向含上百个物体杂乱场景的组合式 3D 生成方法。</p>
+          <p data-lang-en>We released <b translate="no"><a href="https://alaya-lab.github.io/KaiNinja/">KaiNinja</a></b>, a part-level extension of native 3D generators with no mask or segmenter.</p>
+          <p data-lang-zh>我们发布了 <b translate="no"><a href="https://alaya-lab.github.io/KaiNinja/">KaiNinja</a></b>，一个无需掩码或分割器的原生 3D 生成器部件级扩展。</p>
         </li>
         <li class="news-item">
           <time datetime="2026-09">2026.09</time>
-          <p data-lang-en>We released <b translate="no"><a href="https://alaya-lab.github.io/KaiNinja/">KaiNinja</a></b>, a part-level extension of native 3D generators with no mask or segmenter.</p>
-          <p data-lang-zh>我们发布了 <b translate="no"><a href="https://alaya-lab.github.io/KaiNinja/">KaiNinja</a></b>，一个无需掩码或分割器的原生 3D 生成器部件级扩展。</p>
+          <p data-lang-en>We released <b translate="no"><a href="https://alaya-lab.github.io/WorldSculpt/">WorldSculpt</a></b>, a compositional 3D generator for cluttered scenes with hundreds of objects.</p>
+          <p data-lang-zh>我们发布了 <b translate="no"><a href="https://alaya-lab.github.io/WorldSculpt/">WorldSculpt</a></b>，一种面向含上百个物体杂乱场景的组合式 3D 生成方法。</p>
         </li>
         <li class="news-item news-item--more">
           <time datetime="2026-07">2026.07</time>
@@ -289,7 +283,7 @@
       <div class="pub-group">
         <ol class="pub-list">
           <li class="pub">
-            <h4 class="pub__title" lang="en" translate="no"><a href="https://alaya-lab.github.io/MeshAxiom/">MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</a></h4>
+            <h3 class="pub__title" lang="en" translate="no"><a href="https://alaya-lab.github.io/MeshAxiom/">MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</a></h3>
             <p class="pub__authors" lang="en" translate="no"><span class="me">Yonghao Yu</span>, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang</p>
             <p class="pub__summary" data-lang-en>MeshAxiom-Base generates compact explicit meshes from one image and a requested face budget; file-based tools let agents inspect and edit them, and reuse them as modules in scene programs.</p>
             <p class="pub__summary" data-lang-zh>MeshAxiom-Base 根据一张图像和指定的面数预算生成紧凑的显式网格；基于文件的工具让智能体能够检查、编辑这些网格，并在场景程序中把它们作为模块复用。</p>
@@ -320,7 +314,7 @@
             </details>
           </li>
           <li class="pub">
-            <h4 class="pub__title" lang="en" translate="no"><a href="https://y0uroy.github.io/JAM/">Vision-Language-Action or World-Action? Just Action Models</a></h4>
+            <h3 class="pub__title" lang="en" translate="no"><a href="https://y0uroy.github.io/JAM/">Vision-Language-Action or World-Action? Just Action Models</a></h3>
             <p class="pub__authors" lang="en" translate="no"><span class="me">Yonghao Yu</span>, Lang Huang<sup>†</sup>, Runyi Li, Toshihiko Yamasaki</p>
             <p class="pub__summary" data-lang-en>Action policies learn from recorded futures through a training-only foresight loss. The prediction head is discarded at deployment, and no image or video generation is needed during training or inference.</p>
             <p class="pub__summary" data-lang-zh>动作策略通过纯训练期的 foresight 损失，从记录的未来观测中学习。预测头在部署时移除，训练和推理均无需生成图像或视频。</p>
@@ -345,7 +339,7 @@
             </details>
           </li>
           <li class="pub">
-            <h4 class="pub__title" lang="en" translate="no"><a href="https://y0urOy.github.io/Video-Mirai/">Video-Mirai: Autoregressive Video Diffusion Models Need Foresight</a></h4>
+            <h3 class="pub__title" lang="en" translate="no"><a href="https://y0urOy.github.io/Video-Mirai/">Video-Mirai: Autoregressive Video Diffusion Models Need Foresight</a></h3>
             <p class="pub__authors" lang="en" translate="no"><span class="me">Yonghao Yu</span>, Lang Huang<sup>†</sup>, Runyi Li, Zerun Wang, Toshihiko Yamasaki</p>
             <p class="pub__summary" data-lang-en>A training-only foresight objective for autoregressive video diffusion: future segments supervise the current causal state during training, and inference cost stays the same.</p>
             <p class="pub__summary" data-lang-zh>面向自回归视频扩散模型的纯训练期 foresight 目标：训练时用未来片段监督当前的因果状态，推理开销保持不变。</p>
@@ -370,7 +364,7 @@
             </details>
           </li>
           <li class="pub">
-            <h4 class="pub__title" lang="en" translate="no"><a href="https://y0urOy.github.io/Mirai/">Mirai: Autoregressive Visual Generation Needs Foresight</a></h4>
+            <h3 class="pub__title" lang="en" translate="no"><a href="https://y0urOy.github.io/Mirai/">Mirai: Autoregressive Visual Generation Needs Foresight</a></h3>
             <p class="pub__authors" lang="en" translate="no"><span class="me">Yonghao Yu</span>, Lang Huang<sup>†</sup>, Zerun Wang, Runyi Li, Toshihiko Yamasaki</p>
             <p class="pub__summary" data-lang-en>Foresight for autoregressive image generation: aligning internal states with signals from future tokens on the 2D grid speeds up LlamaGen convergence by up to 10x, with no architecture change or inference overhead. (Mirai means future in Japanese.)</p>
             <p class="pub__summary" data-lang-zh>为自回归图像生成引入 foresight：在二维网格上把内部状态与来自未来 token 的信号对齐，使 LlamaGen 的收敛最多加快 10 倍，且无需改动架构、不增加推理开销。（Mirai 在日语中意为“未来”。）</p>
@@ -396,7 +390,7 @@
             </details>
           </li>
           <li class="pub">
-            <h4 class="pub__title" lang="en" translate="no"><a href="https://www.ijcai.org/proceedings/2024/598">BoostDream: Efficient Refining for High-Quality Text-to-3D Generation from Multi-View Diffusion</a></h4>
+            <h3 class="pub__title" lang="en" translate="no"><a href="https://www.ijcai.org/proceedings/2024/598">BoostDream: Efficient Refining for High-Quality Text-to-3D Generation from Multi-View Diffusion</a></h3>
             <p class="pub__authors" lang="en" translate="no"><span class="me">Yonghao Yu</span><sup>†</sup>, Shunan Zhu, Huai Qin, Haorui Li</p>
             <p class="pub__summary" data-lang-en>A plug-and-play refiner that turns coarse feed-forward 3D assets into high-quality ones with multi-view SDS guided by normal maps, avoiding the Janus problem.</p>
             <p class="pub__summary" data-lang-zh>一个即插即用的精炼方法，借助法线图引导的多视角 SDS，把前馈生成的粗糙 3D 资产提升为高质量资产，并避免 Janus 问题。</p>
@@ -427,12 +421,6 @@
           </li>
         </ol>
       </div>
-      <p class="pub-legend" data-lang-en><span><sup>*</sup>equal contribution</span><span><sup>†</sup>corresponding author</span></p>
-      <p class="pub-legend" data-lang-zh><span><sup>*</sup>同等贡献</span><span><sup>†</sup>通讯作者</span></p>
-    </section>
-
-    <section class="landing-section" id="more-publications" aria-labelledby="more-publications-h">
-      <h2 class="section-label" id="more-publications-h"><span data-lang-en>Publications</span><span data-lang-zh>论文</span></h2>
       <details class="pub-all">
         <summary class="more-btn pub-all__toggle"><span class="pub-all__closed"><span data-lang-en>Show all (12)</span><span data-lang-zh>展开全部（12 篇）</span></span><span class="pub-all__open"><span data-lang-en>Hide</span><span data-lang-zh>收起</span></span></summary>
         <div class="pub-years">
@@ -800,6 +788,8 @@
           </div>
         </div>
       </details>
+      <p class="pub-legend" data-lang-en><span><sup>*</sup>equal contribution</span><span><sup>†</sup>corresponding author</span></p>
+      <p class="pub-legend" data-lang-zh><span><sup>*</sup>同等贡献</span><span><sup>†</sup>通讯作者</span></p>
     </section>
 
     <section class="landing-section" id="education" aria-labelledby="education-h">
@@ -882,7 +872,7 @@
       <li><a class="icon-link icon-link--sm" href="mailto:yuyonghao@g.ecc.u-tokyo.ac.jp" title="Email" data-title-en="Email" data-title-zh="邮箱"><svg aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span class="sr-only" data-lang-en>Email</span><span class="sr-only" data-lang-zh>邮箱</span></a></li>
       <li>
         <details class="cv-menu">
-          <summary title="CV (PDF)" data-title-en="CV (PDF)" data-title-zh="简历（PDF）"><span class="icon-link icon-link--sm" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
+          <summary><span class="icon-link icon-link--sm" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
           <ul class="cv-menu__list">
             <li><a href="cv-short.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Short<span class="sr-only"> CV</span></span><span data-lang-zh>简版<span class="sr-only">简历</span></span></a></li>
             <li><a href="cv.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Full<span class="sr-only"> CV</span></span><span data-lang-zh>完整版<span class="sr-only">简历</span></span></a></li>

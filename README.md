@@ -9,8 +9,9 @@ cv.pdf                full CV
 cv-short.pdf          one-page CV; the CV icon in the hero and footer rows offers both
 assets/css/site.css   all styles (tokens at the top)
 assets/js/site.js     theme and language toggles, news "More", BibTeX panels and copy buttons, CV menu
+assets/fonts/         IBM Plex Mono 400/500/600, IBM's Latin1 subsets (SIL OFL 1.1, LICENSE.txt)
 assets/img/           photo.webp (hero portrait, 640x640), og.png (social card) and apple-touch-icon.png
-favicon.svg  robots.txt  sitemap.xml  .nojekyll
+favicon.svg  favicon.ico  robots.txt  sitemap.xml  .nojekyll
 ```
 
 ## Editing
@@ -26,18 +27,19 @@ Every translatable text appears twice, side by side, as siblings marked `data-la
 ```
 
 - **News.** Newest first, one sentence per item. A release reads `We released NAME, a one-line description.` (`我们发布了 NAME，……。`); an acceptance or publication reads `NAME is accepted to VENUE.` or `NAME is published at VENUE.` (`NAME 被 VENUE 接收。`, `NAME 发表于 VENUE。`), with no description. Keep each item on one line at desktop widths (about 100 characters in English). The name carries the only link of the item: the project page if there is one, otherwise the GitHub repository, otherwise arXiv. Paper, code and model links belong in the publication lists. The seven newest items are visible; give older items the class `news-item news-item--more` so they sit behind the "More" button.
-- **Publications.** Text only, no thumbnails. "Selected Publications" (`#publications`) lists the five selected works newest first, followed by the `*` / `†` legend. "Publications" (`#more-publications`) is the full list, including the selected works again, under year labels, newest first, inside `<details class="pub-all">` so it is collapsed by default (update the English and Chinese counts when adding a paper). A repeated entry needs its own BibTeX id (the timeline copies use `bib-SLUG-all`). Paper titles, author names, venue badges and BibTeX stay in English and carry `lang="en"` and `translate="no"` (so browser machine translation leaves them alone). The owner's name is `<span class="me">`; author marks are `<sup>*</sup>` (equal contribution) and `<sup>†</sup>` (corresponding author). Each BibTeX entry is a `<details class="pub__bib" id="bib-SLUG">` plus a `<button class="bib-btn" aria-controls="bib-SLUG">` in the links row.
+- **Publications.** Text only, no thumbnails. "Selected Publications" (`#publications`) lists the five selected works newest first (titles are `<h3>`). Below them, `<details class="pub-all">` ("Show all (12)", collapsed by default) holds the full list, including the selected works again, under year labels (`<h3>`, titles `<h4>`), newest first (update the English and Chinese counts when adding a paper). The `*` / `†` legend closes the section. A repeated entry needs its own BibTeX id (the timeline copies use `bib-SLUG-all`). Paper titles, author names, venue badges and BibTeX stay in English and carry `lang="en"` and `translate="no"` (so browser machine translation leaves them alone). The owner's name is `<span class="me">`; author marks are `<sup>*</sup>` (equal contribution) and `<sup>†</sup>` (corresponding author). Each BibTeX entry is a `<details class="pub__bib" id="bib-SLUG">` plus a `<button class="bib-btn" aria-controls="bib-SLUG">` in the links row.
 - **Venue badge tones.** `venue venue--pub` for accepted or published papers, plain `venue` for preprints, `venue venue--proj` for project releases.
 - **Labels that live in attributes** (button names, tooltips, page title, meta description) keep both languages in `data-*` attributes next to the element (`data-label-en` / `data-label-zh`, `data-title-en` / `data-title-zh`, `<title data-zh>`).
 - Avoid em dashes; use an en dash only in date ranges (`2024.10 – present`).
 
 ## Behaviour
 
-- **Language.** English by default for every visitor (no browser detection). The 中 / EN button switches the whole page; the choice is stored in `localStorage` (`lang`). `?lang=zh` or `?lang=en` overrides it. An inline script in `<head>` applies the language before the first paint and sets `<html lang>` to `en` or `zh-Hans`. Noto Sans SC is requested only when Chinese is shown. Without JavaScript the page is English only.
+- **Language.** English by default for every visitor (no browser detection). The 中 / EN button switches the whole page; the choice is stored in `localStorage` (`lang`). `?lang=zh` or `?lang=en` overrides it. An inline script in `<head>` applies the language before the first paint and sets `<html lang>` to `en` or `zh-Hans`. Without JavaScript the page is English only.
+- **Fonts.** IBM Plex Mono is self-hosted (`assets/fonts`) and preloaded, with `font-display: optional`: a font that arrives late never reflows the page (that visit keeps the fallback). Chinese text uses the system CJK font (PingFang SC, Microsoft YaHei, Noto Sans CJK SC, …); in Chinese mode Latin text falls back to a monospace font before any CJK font. Only the name line's Japanese glyphs (于永昊, ヨンハオ ユ, 中) come from a Google Fonts `text=` subset of IBM Plex Sans JP, which never blocks the first paint.
 - **Header.** Section links (News, Publications, Education, Experience) on the left, scrolling sideways on phones; the link of the section being read is underlined (`aria-current="location"`, set by `assets/js/site.js`).
 - **Phones.** The header shows NEWS / PAPERS / EDUCATION / EXPERIENCE (CV stays in the icon row), the row only fades and scrolls when it does not fit (below about 360px), toggles and icons have 44px touch targets, and hover styles apply only on devices that can hover (`@media (hover: hover)`), so taps do not leave a stuck highlight.
 - **Theme.** Follows `prefers-color-scheme` until the visitor uses the toggle (stored as `theme`). Without JavaScript the system setting still applies.
-- **CV menu.** The CV icon (hero, footer and the 404 footer) is a `<details class="cv-menu">` whose list, centred under the icon, offers Short (`cv-short.pdf`) and Full (`cv.pdf`), 简版 / 完整版 in Chinese. It opens and closes without JavaScript; `assets/js/site.js` also closes it on an outside click, on Escape and after a choice, and keeps one menu open at a time. The footer menu opens upwards.
+- **CV menu.** The CV icon (hero, footer and the 404 footer) is a `<details class="cv-menu">` whose list, centred under the icon, offers Short (`cv-short.pdf`) and Full (`cv.pdf`), 简版 / 完整版 in Chinese. With a mouse it opens on hover (a click on the icon keeps it open); on touch screens and with the keyboard it opens on tap, Enter or Space, and it works without JavaScript too. `assets/js/site.js` also closes it on an outside click, on Escape and after a choice, and keeps one menu open at a time. The footer menu opens upwards.
 
 The hero and footer contact icons use the same order: Email, CV, Google Scholar, GitHub, Hugging Face, LinkedIn, OpenReview. The CV is available in these icon rows rather than the top navigation.
 
@@ -61,6 +63,6 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Deploying
 
-Push the files above to the root of the `y0urOy/y0urOy.github.io` repository. Do not publish the working folders `_qa/` and `_work/` if they are present.
+Push the files above to the root of the `y0urOy/y0urOy.github.io` repository. Do not publish the working folders `_qa/` and `_work/` if they are present. Update `<lastmod>` in `sitemap.xml` when the page changes.
 
 Design family: [shokuno5.github.io](https://shokuno5.github.io/) (IBM Plex Mono, 640px column), re-implemented from its documented values. Hugging Face glyph from Simple Icons (CC0-1.0).

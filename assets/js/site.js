@@ -180,10 +180,31 @@
     }
   });
 
-  /* CV menus (hero and footer): native <details>. Close them on a click outside, after a version is
-     chosen, on Escape (focus goes back to the icon), and when the other one opens. */
+  /* CV menus (hero and footer): native <details>. With a mouse a menu opens while the pointer rests
+     on the icon or the list (short delays stop it flashing when the pointer only passes by), and a
+     mouse click on the icon keeps it open; touch and keyboard use the native toggle. Menus also close
+     on a click outside, after a version is chosen, on Escape (focus goes back to the icon), and when
+     the other one opens. */
   var cvMenus = [].slice.call(doc.querySelectorAll('details.cv-menu'));
   cvMenus.forEach(function (menu) {
+    var summary = menu.querySelector('summary');
+    var timer = null, mouseDown = false;
+    var later = function (fn, ms) { window.clearTimeout(timer); timer = window.setTimeout(fn, ms); };
+    menu.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') later(function () { menu.open = true; }, 60);
+    });
+    menu.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') later(function () { menu.open = false; }, 200);
+    });
+    summary.addEventListener('pointerdown', function (e) { mouseDown = e.pointerType === 'mouse'; });
+    summary.addEventListener('click', function (e) {
+      if (mouseDown && e.detail > 0) {
+        e.preventDefault();
+        window.clearTimeout(timer);
+        menu.open = true;
+      }
+      mouseDown = false;
+    });
     menu.addEventListener('toggle', function () {
       if (!menu.open) return;
       cvMenus.forEach(function (other) { if (other !== menu) other.open = false; });
@@ -234,7 +255,7 @@
   [].forEach.call(doc.querySelectorAll('.site-nav__links a[href^="#"]'), function (a) {
     spyLinks[a.getAttribute('href').slice(1)] = a;
   });
-  var spyOwner = { 'more-publications': 'publications', honors: 'experience' };
+  var spyOwner = { honors: 'experience' };
   var spySections = [].slice.call(doc.querySelectorAll('main section[id]'));
   var spyQueued = false;
   var spyLock = null;   /* after a header click, keep that link marked until the reader scrolls by hand */

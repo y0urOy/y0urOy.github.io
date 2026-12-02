@@ -36,13 +36,6 @@
         if (title) document.title = title.getAttribute('data-' + l);
         var desc = swap(document.querySelector('meta[name="description"]'), 'content');
         if (desc) desc.setAttribute('content', desc.getAttribute('data-' + l));
-        if (l === 'zh' && !document.getElementById('font-zh')) {
-          var link = document.createElement('link');
-          link.id = 'font-zh';
-          link.rel = 'stylesheet';
-          link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap';
-          document.head.appendChild(link);
-        }
         return l;
       }
       var q = null;
@@ -52,14 +45,18 @@
       w.__site = { get: get, put: put, applyLang: applyLang };
     })(document.documentElement, window);
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <!-- IBM Plex Mono is self-hosted and preloaded (assets/fonts). Only the Japanese glyphs of the name line come
+       from a tiny Google Fonts subset, which never blocks the first paint (Google can be slow or blocked). -->
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-Medium-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Web fonts load without blocking the first paint (Google Fonts can be slow or blocked in some regions). -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap"></noscript>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&amp;text=%E4%BA%8E%E6%B0%B8%E6%98%8A%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%AA%E3%83%A6%E4%B8%AD&amp;display=swap"></noscript>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
 </head>
@@ -107,7 +104,7 @@
       <li><a class="icon-link icon-link--sm" href="mailto:yuyonghao@g.ecc.u-tokyo.ac.jp" title="Email" data-title-en="Email" data-title-zh="邮箱"><svg aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span class="sr-only" data-lang-en>Email</span><span class="sr-only" data-lang-zh>邮箱</span></a></li>
       <li>
         <details class="cv-menu">
-          <summary title="CV (PDF)" data-title-en="CV (PDF)" data-title-zh="简历（PDF）"><span class="icon-link icon-link--sm" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
+          <summary><span class="icon-link icon-link--sm" aria-hidden="true"><span class="icon-text">CV</span></span><span class="sr-only" data-lang-en>CV</span><span class="sr-only" data-lang-zh>简历</span></summary>
           <ul class="cv-menu__list">
             <li><a href="/cv-short.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Short<span class="sr-only"> CV</span></span><span data-lang-zh>简版<span class="sr-only">简历</span></span></a></li>
             <li><a href="/cv.pdf" type="application/pdf" hreflang="en"><span data-lang-en>Full<span class="sr-only"> CV</span></span><span data-lang-zh>完整版<span class="sr-only">简历</span></span></a></li>

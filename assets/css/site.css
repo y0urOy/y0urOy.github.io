@@ -3,10 +3,41 @@
    documented tokens; no code copied). Bilingual: every translatable text has an English and a
    Chinese sibling marked data-lang-en / data-lang-zh; <html data-lang> decides which is shown. */
 
+/* 0. Fonts ----------------------------------------------------------------------------------- */
+/* IBM Plex Mono, self-hosted: IBM's own Latin1 subsets from @ibm/plex-mono 2.5.0 (SIL Open Font
+   License 1.1, assets/fonts/LICENSE.txt). The pages preload all three files. font-display: optional
+   keeps the first layout final: a font that arrives late never reflows the page (that visit keeps
+   the fallback). Chinese text uses the system CJK font; nothing CJK is downloaded. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("../fonts/IBMPlexMono-Regular-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url("../fonts/IBMPlexMono-Medium-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url("../fonts/IBMPlexMono-SemiBold-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
 /* 1. Tokens ---------------------------------------------------------------------------------- */
 :root {
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  --font-cjk: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono-fallback: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono";
+  --font-mono: "IBM Plex Mono", var(--font-mono-fallback), monospace;
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", sans-serif;
   --font-name: "IBM Plex Mono", "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
 
   --text-xs: .75rem;      /* 12px: labels, dates, meta, badges */
@@ -125,9 +156,10 @@ body {
   flex-direction: column;
 }
 
-/* Chinese: Plex Mono for Latin, Noto Sans SC (loaded only in this mode) for CJK. */
+/* Chinese: Plex Mono for Latin (a monospace fallback if it is missing, never a proportional CJK
+   font), then the system CJK font for Chinese. */
 :root[data-lang="zh"] body {
-  font-family: "IBM Plex Mono", var(--font-cjk);
+  font-family: "IBM Plex Mono", var(--font-mono-fallback), var(--font-cjk);
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -420,6 +452,18 @@ summary:focus-visible {
   top: auto;
   bottom: calc(100% + .35rem);
 }
+.cv-menu__list::before {               /* invisible bridge over the gap: the pointer can travel from icon to list */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: .5rem;
+}
+.site-footer .cv-menu__list::before {
+  top: 100%;
+  bottom: auto;
+}
 
 .cv-menu__list a {
   display: block;
@@ -698,6 +742,11 @@ summary:focus-visible {
 .copy-btn:not(.is-copied) .copy-btn__done { visibility: hidden; }
 
 /* Full list: every paper (selected works again) on a year timeline, newest first; collapsed by default. */
+.pub-all {                              /* "Show all" closes the selected list, below one more divider */
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
 .pub-all > summary {
   display: inline-block;
   margin: 0;
@@ -810,6 +859,7 @@ summary:focus-visible {
 }
 
 /* 10. 404 ------------------------------------------------------------------------------------- */
+.landing-hero.notfound { display: block; }   /* one column: label, heading, text, link (not the hero row) */
 .notfound .landing-hero__subtitle { margin-top: .75rem; }
 .notfound__home {
   margin-top: 1.25rem;
