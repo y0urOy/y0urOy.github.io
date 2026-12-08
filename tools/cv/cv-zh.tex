@@ -1,0 +1,186 @@
+% Yonghao Yu, CV, Chinese version of cv.tex (public version: no phone number).
+% Same template, layout and entries as cv.tex. Paper titles, author names and venues stay
+% in English, as on the homepage; the Chinese wording follows the homepage's Chinese text.
+% Build: xelatex cv-zh.tex   (needs the xeCJK package and fonts/NotoSerifSC-{Regular,Bold}.otf)
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in,headheight=0pt,headsep=0pt,footskip=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Chinese (and the kana of the name line) in Noto Serif SC; Latin stays in Latin Modern as in cv.tex.
+% Chinese has no italic: italic requests fall back to the upright face.
+\setCJKmainfont{NotoSerifSC-Regular.otf}[Path=./fonts/, Scale=0.94, BoldFont=NotoSerifSC-Bold.otf,
+  ItalicFont=NotoSerifSC-Regular.otf, BoldItalicFont=NotoSerifSC-Bold.otf]
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{
+  pdftitle={于永昊 - 简历},
+  pdfauthor={于永昊 (Yonghao Yu)},
+  pdfsubject={简历},
+  pdfkeywords={于永昊, Yonghao Yu, 东京大学, 视觉生成},
+  pdflang={zh-Hans}
+}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Second row upright (cv.tex sets it in italics, which Chinese does not have).
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      {\small#3} & {\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumePaper}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{>{\raggedright\arraybackslash}p{0.97\textwidth}}
+      \textbf{#1} \\
+      \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge 于永昊} \\ \vspace{3pt}
+    \small Yonghao Yu $|$ ヨンハオ\ ユ \\ \vspace{1pt}
+    \small \href{mailto:yuyonghao@g.ecc.u-tokyo.ac.jp}{yuyonghao@g.ecc.u-tokyo.ac.jp}%
+    \enspace$|$\enspace\href{https://y0uroy.github.io/?lang=zh}{y0uroy.github.io}
+\end{center}
+
+\section{个人简介}
+\small{我是东京大学山崎研究室的三年级博士生，研究方向为\textbf{图像与视频生成、机器人学习和 3D 资产生成}。}
+
+\section{教育经历}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {东京大学}{日本}
+      {博士在读，信息理工学系研究科（山崎研究室）}{2024.10 -- 2027.09}
+    \resumeSubheading
+      {早稻田大学}{日本}
+      {工学硕士，信息生产系统研究科}{2022.10 -- 2024.09}
+    \resumeSubheading
+      {四川大学}{中国}
+      {工学学士，网络空间安全专业}{2019.09 -- 2023.06}
+  \resumeSubHeadingListEnd
+
+\section{工作经历}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {研究实习生}{}
+      {Alaya Lab}{2026.07 -- 至今}
+      \resumeItemListStart
+        \resumeItem{从事 3D 生成与可编程世界方向的研究。}
+        \resumeItem{MeshAxiom（智能体原生的 3D 基础技术栈）第一作者；参与合著 \href{https://alaya-lab.github.io/sprint3d/}{Sprint3D}、EditHero、KaiNinja 和 WorldSculpt。}
+      \resumeItemListEnd
+    \resumeSubheading
+      {研究助理}{}
+      {东京大学}{2024.10 -- 至今}
+      \resumeItemListStart
+        \resumeItem{在产学合作项目中从事大规模视觉生成模型研究。}
+        \resumeItem{为视觉生成模型优化 A100/H100 集群上的多节点分布式训练。}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{论文}
+  \resumeSubHeadingListStart
+    \resumePaper
+      {Vision-Language-Action or World-Action? Just Action Models}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Toshihiko Yamasaki}
+      \resumeItemListStart
+        \resumeItem{arXiv 预印本 \href{https://arxiv.org/abs/2610.37219}{arXiv:2610.37219}，2026。}
+        \resumeItem{提出 JAM：一个采用纯训练期 foresight 监督的机器人动作模型框架，无需视觉生成或额外的推理机制即可提升控制性能。}
+      \resumeItemListEnd
+    \resumePaper
+      {Video-Mirai: Autoregressive Video Diffusion Models Need Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Zerun Wang, Toshihiko Yamasaki}
+      \resumeItemListStart
+        \resumeItem{Advances in Neural Information Processing Systems (NeurIPS)，2026。\href{https://neurips.cc/virtual/2026/loc/sydney/poster/156098}{海报与幻灯片。}}
+        \resumeItem{提出 Video-Mirai：面向自回归视频扩散模型的纯训练期 foresight 目标，零推理开销，提升 VBench 得分和长程一致性。}
+      \resumeItemListEnd
+    \resumePaper
+      {Mirai: Autoregressive Visual Generation Needs Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Zerun Wang, Runyi Li, Toshihiko Yamasaki}
+      \resumeItemListStart
+        \resumeItem{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition，2026。}
+        \resumeItem{提出 Mirai：面向视觉自回归模型的通用 foresight 训练框架，无需改动架构、不增加推理开销，收敛速度最多提升 10 倍，并降低了 ImageNet FID。}
+      \resumeItemListEnd
+    \resumePaper
+      {BoostDream: Efficient Refining for High-Quality Text-to-3D Generation from Multi-View Diffusion}
+      {\textbf{Yonghao Yu}, Shunan Zhu, Huai Qin, Haorui Li}
+      \resumeItemListStart
+        \resumeItem{Proceedings of the 33rd International Joint Conference on Artificial Intelligence，2024。}
+        \resumeItem{提出 BoostDream：一种结合前馈生成与多视角 SDS 的高效 3D 精炼方法，显著提升了文本到 3D 生成的质量和效率。}
+      \resumeItemListEnd
+    \resumePaper
+      {Spotlight on Video Piracy Websites: Familial Analysis Based on Multidimensional Features}
+      {Chenlin Wang, \textbf{Yonghao Yu}, Ao Pu, Fan Shi, Cheng Huang}
+      \resumeItemListStart
+        \resumeItem{Proceedings of the 15th International Conference on Knowledge Science, Engineering and Management，2022。}
+        \resumeItem{提出盗版视频网站的主动检测与聚类框架，检测准确率达 96.2\%，并基于页面布局、内容和基础设施特征进行家族级分析。}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{项目}
+  \resumeSubHeadingListStart
+    \resumePaper
+      {\href{https://arxiv.org/abs/2611.36484}{MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}}
+      {\textbf{Yonghao Yu}, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang}
+      \resumeItemListStart
+        \resumeItem{MeshAxiom 让智能体能够在场景程序中检查、编辑和复用 3D 资产。我们用它从包含 123 个资产的资产库中搭建了 19 个组合体和 12 个动画场景。}
+        \resumeItem{MeshAxiom-Base 根据单张图像和目标面数生成低多边形网格：先预测顶点位置，再把顶点连接成三角形。}
+      \resumeItemListEnd
+    \resumePaper
+      {Logit Poisoning Attack in Distillation-based Federated Learning and its Countermeasures}
+      {\textbf{Yonghao Yu}, Shunan Zhu, Jinglu Hu}
+      \resumeItemListStart
+        \resumeItem{arXiv:2401.17746，2024。}
+        \resumeItem{提出针对联邦学习中知识蒸馏的两阶段 logit 投毒攻击，并设计了基于良性 logit 距离估计的高效防御算法，实验表明攻击效果显著、防御稳健。}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{语言与技能}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{编程语言}{：Python、Shell} \\
+     \textbf{技能与平台}{：PyTorch、Linux} \\
+     \textbf{语言}{：中文（母语）、英语（流利，TOEFL 94）}
+    }}
+ \end{itemize}
+
+\section{荣誉与资助}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {JST SPRING 项目}{日本}
+      {日本科学技术振兴机构（JST）次世代研究者挑战性研究项目}{2024 -- 2027}
+  \resumeSubHeadingListEnd
+
+\end{document}

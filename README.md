@@ -7,6 +7,8 @@ index.html            the whole site (one page)
 404.html              not-found page (root-absolute paths, follows the stored language)
 cv.pdf                full CV
 cv-short.pdf          one-page CV; the CV icon in the hero and footer rows offers both
+cv-zh.pdf             Chinese full CV      (the CV menu links to the Chinese
+cv-short-zh.pdf       Chinese one-page CV   files when the page is in Chinese)
 assets/css/site.css   all styles (tokens at the top)
 assets/js/site.js     theme and language toggles, news "More", BibTeX panels and copy buttons, CV menu
 assets/fonts/         IBM Plex Mono 400/500/600, IBM's Latin1 subsets (SIL OFL 1.1, LICENSE.txt)
@@ -40,13 +42,13 @@ Every translatable text appears twice, side by side, as siblings marked `data-la
 - **Header.** Section links (News, Publications, Education, Experience) on the left, scrolling sideways on phones; the link of the section being read is underlined (`aria-current="location"`, set by `assets/js/site.js`).
 - **Phones.** The header shows NEWS / PAPERS / EDUCATION / EXPERIENCE (CV stays in the icon row), the row only fades and scrolls when it does not fit (below about 360px), toggles and icons have 44px touch targets, and hover styles apply only on devices that can hover (`@media (hover: hover)`), so taps do not leave a stuck highlight.
 - **Theme.** Follows `prefers-color-scheme` until the visitor uses the toggle (stored as `theme`). Without JavaScript the system setting still applies.
-- **CV menu.** The CV icon (hero, footer and the 404 footer) is a `<details class="cv-menu">` whose list, centred under the icon, offers Short (`cv-short.pdf`) and Full (`cv.pdf`), 简版 / 完整版 in Chinese. With a mouse it opens on hover (a click on the icon keeps it open); on touch screens and with the keyboard it opens on tap, Enter or Space, and it works without JavaScript too. `assets/js/site.js` also closes it on an outside click, on Escape and after a choice, and keeps one menu open at a time. The footer menu opens upwards.
+- **CV menu.** The CV icon (hero, footer and the 404 footer) is a `<details class="cv-menu">` whose list, centred under the icon, offers Short (`cv-short.pdf`) and Full (`cv.pdf`); in Chinese the items read 简版 / 完整版 and open the Chinese files (`cv-short-zh.pdf`, `cv-zh.pdf`). Each item is a pair of sibling links marked `data-lang-en` / `data-lang-zh`, like every other bilingual text, so no script is involved. With a mouse it opens on hover (a click on the icon keeps it open); on touch screens and with the keyboard it opens on tap, Enter or Space, and it works without JavaScript too. `assets/js/site.js` also closes it on an outside click, on Escape and after a choice, and keeps one menu open at a time. The footer menu opens upwards.
 
 The hero and footer contact icons use the same order: Email, CV, Google Scholar, GitHub, Hugging Face, LinkedIn, OpenReview. The CV is available in these icon rows rather than the top navigation.
 
 ## CV
 
-`cv.pdf` is built from `tools/cv/cv.tex` and `cv-short.pdf` from `tools/cv/cv-short.tex` (public versions, no phone number). The short CV uses the same template with a one-line description per paper and leaves out the 2024 logit poisoning and 2022 video piracy papers. The CJK font for the name line is downloaded separately and is not committed:
+`cv.pdf` is built from `tools/cv/cv.tex` and `cv-short.pdf` from `tools/cv/cv-short.tex` (public versions, no phone number). The short CV uses the same template with a one-line description per paper and leaves out the 2024 logit poisoning and 2022 video piracy papers. `cv-zh.pdf` and `cv-short-zh.pdf` are their Chinese versions (`tools/cv/cv-zh.tex`, `tools/cv/cv-short-zh.tex`): same layout and entries; paper titles, author names and venues stay in English and the Chinese wording follows the homepage's Chinese text. When an entry changes, change all four sources. The Chinese versions need the `xeCJK` package (`tlmgr install xecjk`). The CJK fonts are downloaded separately and are not committed:
 
 ```sh
 cd tools/cv
@@ -54,6 +56,10 @@ mkdir -p fonts
 curl -L -o fonts/NotoSerifJP-Regular.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
 xelatex cv.tex && cp cv.pdf ../../cv.pdf
 xelatex cv-short.tex && cp cv-short.pdf ../../cv-short.pdf
+# Chinese versions: Noto Serif SC, regular and bold
+for w in Regular Bold; do curl -L -o fonts/NotoSerifSC-$w.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-$w.otf; done
+xelatex cv-zh.tex && cp cv-zh.pdf ../../cv-zh.pdf
+xelatex cv-short-zh.tex && cp cv-short-zh.pdf ../../cv-short-zh.pdf
 ```
 
 ## Local preview

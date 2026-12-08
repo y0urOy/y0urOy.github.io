@@ -1,0 +1,172 @@
+% Yonghao Yu, one-page CV, Chinese version of cv-short.tex (public version: no phone number).
+% Same template, layout and entries as cv-short.tex. Paper titles, author names and venues stay
+% in English, as on the homepage; the Chinese wording follows the homepage's Chinese text.
+% Build: xelatex cv-short-zh.tex   (needs the xeCJK package and fonts/NotoSerifSC-{Regular,Bold}.otf)
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in,headheight=0pt,headsep=0pt,footskip=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Chinese (and the kana of the name line) in Noto Serif SC; Latin stays in Latin Modern as in cv.tex.
+% Chinese has no italic: italic requests fall back to the upright face.
+\setCJKmainfont{NotoSerifSC-Regular.otf}[Path=./fonts/, Scale=0.94, BoldFont=NotoSerifSC-Bold.otf,
+  ItalicFont=NotoSerifSC-Regular.otf, BoldItalicFont=NotoSerifSC-Bold.otf]
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\hypersetup{
+  pdftitle={于永昊 - 简历（简版）},
+  pdfauthor={于永昊 (Yonghao Yu)},
+  pdfsubject={简历},
+  pdfkeywords={于永昊, Yonghao Yu, 东京大学, 视觉生成},
+  pdflang={zh-Hans}
+}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Second row upright (cv.tex sets it in italics, which Chinese does not have).
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      {\small#3} & {\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Venue flush right at the end of the author list (on a line of its own if it does not fit).
+\newcommand{\resumeVenue}[1]{{\unskip\nobreak\hfill\penalty50\hskip1.5em\hbox{}\nobreak\hfill\textit{\small #1}}}
+
+% Paper: title, then authors with the venue on the right.
+\newcommand{\resumePaper}[3]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{>{\raggedright\arraybackslash}p{0.97\textwidth}}
+      \textbf{#1} \\
+      \textit{\small #2}\resumeVenue{#3} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge 于永昊} \\ \vspace{3pt}
+    \small Yonghao Yu $|$ ヨンハオ\ ユ \\ \vspace{1pt}
+    \small \href{mailto:yuyonghao@g.ecc.u-tokyo.ac.jp}{yuyonghao@g.ecc.u-tokyo.ac.jp}%
+    \enspace$|$\enspace\href{https://y0uroy.github.io/?lang=zh}{y0uroy.github.io}
+\end{center}
+
+\section{个人简介}
+\small{我是东京大学山崎研究室的三年级博士生，研究方向为\textbf{图像与视频生成、机器人学习和 3D 资产生成}。}
+
+\section{教育经历}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {东京大学}{日本}
+      {博士在读，信息理工学系研究科（山崎研究室）}{2024.10 -- 2027.09}
+    \resumeSubheading
+      {早稻田大学}{日本}
+      {工学硕士，信息生产系统研究科}{2022.10 -- 2024.09}
+    \resumeSubheading
+      {四川大学}{中国}
+      {工学学士，网络空间安全专业}{2019.09 -- 2023.06}
+  \resumeSubHeadingListEnd
+
+\section{工作经历}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {研究实习生}{}
+      {Alaya Lab}{2026.07 -- 至今}
+      \resumeItemListStart
+        \resumeItem{从事 3D 生成与可编程世界方向的研究。}
+        \resumeItem{MeshAxiom（智能体原生的 3D 基础技术栈）第一作者；参与合著 \href{https://alaya-lab.github.io/sprint3d/}{Sprint3D}、EditHero、KaiNinja 和 WorldSculpt。}
+      \resumeItemListEnd
+    \resumeSubheading
+      {研究助理}{}
+      {东京大学}{2024.10 -- 至今}
+      \resumeItemListStart
+        \resumeItem{在产学合作项目中从事大规模视觉生成模型研究。}
+        \resumeItem{为视觉生成模型优化 A100/H100 集群上的多节点分布式训练。}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{论文}
+  \resumeSubHeadingListStart
+    \resumePaper
+      {MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}
+      {\textbf{Yonghao~Yu}, Ruihan~Yu, Sho~Kuno, Muyao~Niu, Yu-Ju~Tsai, Zheng-Hui~Huang, Fengbo~Lan, Guixu~Lin, Runyi~Li, Chuanhao~Li, Ming-Hsuan~Yang, Kaipeng~Zhang, Zhixiang~Wang}
+      {\href{https://arxiv.org/abs/2611.36484}{arXiv:2611.36484, 2026}}
+      \resumeItemListStart
+        \resumeItem{根据单张图像和目标面数生成紧凑网格，智能体可以直接编辑和复用。}
+      \resumeItemListEnd
+    \resumePaper
+      {Vision-Language-Action or World-Action? Just Action Models}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Toshihiko Yamasaki}
+      {\href{https://arxiv.org/abs/2610.37219}{arXiv:2610.37219, 2026}}
+      \resumeItemListStart
+        \resumeItem{为机器人动作模型加入纯训练期的 foresight 损失，无需生成图像或视频。}
+      \resumeItemListEnd
+    \resumePaper
+      {Video-Mirai: Autoregressive Video Diffusion Models Need Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Runyi Li, Zerun Wang, Toshihiko Yamasaki}
+      {\href{https://neurips.cc/virtual/2026/loc/sydney/poster/156098}{NeurIPS 2026}}
+      \resumeItemListStart
+        \resumeItem{训练时用未来片段监督当前的因果状态，不增加推理开销。}
+      \resumeItemListEnd
+    \resumePaper
+      {Mirai: Autoregressive Visual Generation Needs Foresight}
+      {\textbf{Yonghao Yu}, Lang Huang, Zerun Wang, Runyi Li, Toshihiko Yamasaki}
+      {\href{https://openaccess.thecvf.com/content/CVPR2026/html/Yu_Mirai_Autoregressive_Visual_Generation_Needs_Foresight_CVPR_2026_paper.html}{CVPR 2026}}
+      \resumeItemListStart
+        \resumeItem{把内部状态与来自未来 token 的信号对齐，使 LlamaGen 的收敛最多加快 10 倍。}
+      \resumeItemListEnd
+    \resumePaper
+      {BoostDream: Efficient Refining for High-Quality Text-to-3D Generation from Multi-View Diffusion}
+      {\textbf{Yonghao Yu}, Shunan Zhu, Huai Qin, Haorui Li}
+      {\href{https://www.ijcai.org/proceedings/2024/598}{IJCAI 2024}}
+      \resumeItemListStart
+        \resumeItem{借助法线图引导的多视角 SDS，把前馈生成的粗糙 3D 资产精炼为高质量资产。}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{语言与技能}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{编程语言}{：Python、Shell} \\
+     \textbf{技能与平台}{：PyTorch、Linux} \\
+     \textbf{语言}{：中文（母语）、英语（流利，TOEFL 94）}
+    }}
+ \end{itemize}
+
+\section{荣誉与资助}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {JST SPRING 项目}{日本}
+      {日本科学技术振兴机构（JST）次世代研究者挑战性研究项目}{2024 -- 2027}
+  \resumeSubHeadingListEnd
+
+\end{document}
